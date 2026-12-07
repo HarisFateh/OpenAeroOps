@@ -196,3 +196,16 @@ Endpoint-preserving integration retained all 739,028 Finland-connected rows and 
 - [Official monthly passenger acquisition](scripts/download_statfin_passengers.py) and [forecast benchmark](scripts/train_finland_passengers.py): Statistics Finland table 12ib, chronological evaluation with seasonal-naive baseline and validation-based selection. Monthly reporting latency and revisions are assumed, not independently verified.
 
 New benchmark scripts are implemented but execution is pending. Regional flight-delay labels remain unavailable.
+
+### Finnish weather-event GPU results
+
+![GRU and Transformer validation learning curves](results/figures/finland_weather_learning.svg)
+
+Roihu GH200 job 3745148 trained on 36,094 eligible airport-days, validated on 7,291 and evaluated on 6,800. The GRU was selected on 2025 validation Brier score (0.110475). On 2026 data it achieved Brier 0.106106, average precision 0.236752 and ROC-AUC 0.680841 versus climatology 0.108426, 0.202072 and 0.644488, respectively. Relative Brier improvement is about 2.14%; statistical significance has not been established. The Transformer achieved Brier 0.106289. These are meteorological proxy outcomes, not flight-disruption forecasts.
+
+- [Reported weather metrics](results/finland_weather_gpu_v1/metrics_reported.csv)
+- [Training curves](results/finland_weather_gpu_v1/learning_curves_reported.csv)
+- [Spatiotemporal graph benchmark](scripts/train_finland_weather_graph_gpu.py) (new, unexecuted): training-only weather-correlation adjacency, matched isolated-GRU ablation and climatology. Same cohort as v1; reused 2026 evaluation is exploratory, not a fresh independent test.
+- [Monitoring allocation prototype](scripts/optimize_weather_monitoring.py) (new, unexecuted): fixed hypothetical five-airport daily monitoring budget, binary optimization of predicted hazard coverage. Retrospective observation eligibility is used for evaluation; not a flight recovery or deployable staffing model.
+
+Official monthly passenger acquisition/training output has not yet been received.
