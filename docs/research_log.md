@@ -27,3 +27,7 @@ EDA jobs 3743992 and 3744055 completed, with 431,153 covered departures and 11.1
 ## 2026-12-07 — European neural forecasting
 
 Preparation job 3744230 produced 206,355 examples across 95 airports. Initial validity filtering retained 219,298 of 776,115 source rows; reasons for exclusions remain to be audited. GH200 job 3744451 completed both neural models, selecting calendar epoch 22 and delayed archive epoch 14 by pooled validation MAE. Pooled test MAE was 5.6928 and 5.9607 minutes, respectively. Helsinki test MAE was 3.8768 and 3.8134 minutes. Metrics and learning curves were transcribed from the run output. Baseline scores must be retrieved from the full summary; no improvement over the European baseline is claimed. Allas access was reported working after earlier authentication errors; completed snapshot upload has not been verified.
+
+## 2026-12-07 — Finland flight-network data acquisition
+
+OPDI pilot job 3744783 succeeded. Full acquisition retained 739,028 Finland-connected source rows from 72,267,151 European rows across 57 monthly files (2022-01 to 2026-09). Finavia acquisition obtained 14 official Excel workbooks. Monthly counts were transcribed from researcher stdout. The network integration and Finavia schema inspection scripts are published but untested on the actual inputs. METAR acquisition continues. Scheduled flight delay labels for regional airports remain unavailable.
