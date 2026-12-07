@@ -1,0 +1,31 @@
+{
+  "graph": {
+    "job": 3745213,
+    "selected": "graph_gru",
+    "best_epochs": {
+      "isolated_gru": 21,
+      "graph_gru": 13
+    },
+    "test_reused": true
+  },
+  "passengers": {
+    "jobs": [
+      3745152,
+      3745226
+    ],
+    "selected": "seasonal_naive",
+    "source_rows": 1880,
+    "months": 94,
+    "airports": 20,
+    "missing": 0
+  },
+  "monitoring": {
+    "job": 3745221,
+    "budget": 5
+  },
+  "europe": {
+    "job": 3744451,
+    "data_sha256": "4ee87741da676ef935ca545c2a835542c07b881e5ac476064690875c2dcf854b"
+  },
+  "provenance": "Reported stdout, metrics rounded as printed except European baseline. No credentials or raw logs included."
+}
