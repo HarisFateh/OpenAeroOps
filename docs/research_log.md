@@ -23,3 +23,7 @@ Published the research framework and descriptive acquisition figure. Added an ex
 ## 2026-12-07 — EDA and CPU forecasting
 
 EDA jobs 3743992 and 3744055 completed, with 431,153 covered departures and 11.1645 weighted delay minutes. CPU forecast job 3744085 completed. Validation-selected calendar and lagged-weather Random Forest achieved test MAE 3.3313 minutes on 304 days versus 3.9980 for the selected historical mean baseline. All reported test metrics are archived; no retrospective test-set model selection. Published summary figures reconstructed from printed output. European GPU preparation and neural training scripts added; actual GPU execution and private Allas backup are pending.
+
+## 2026-12-07 — European neural forecasting
+
+Preparation job 3744230 produced 206,355 examples across 95 airports. Initial validity filtering retained 219,298 of 776,115 source rows; reasons for exclusions remain to be audited. GH200 job 3744451 completed both neural models, selecting calendar epoch 22 and delayed archive epoch 14 by pooled validation MAE. Pooled test MAE was 5.6928 and 5.9607 minutes, respectively. Helsinki test MAE was 3.8768 and 3.8134 minutes. Metrics and learning curves were transcribed from the run output. Baseline scores must be retrieved from the full summary; no improvement over the European baseline is claimed. Allas access was reported working after earlier authentication errors; completed snapshot upload has not been verified.
