@@ -1,0 +1,14 @@
+{
+  "job": 3745148,
+  "gpu": "NVIDIA GH200 120GB",
+  "torch": "2.13.0+cu130",
+  "train": 36094,
+  "validation": 7291,
+  "test": 6800,
+  "selected": "gru",
+  "best_epochs": {
+    "gru": 8,
+    "transformer": 10
+  },
+  "provenance": "Reported stdout, rounded metrics; weather event proxy, not flight disruption."
+}
