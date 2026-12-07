@@ -2,13 +2,15 @@
 
 Open-source AI, predictive analytics and mathematical optimization for aviation operational intelligence and disruption management.
 
+![OpenAeroOps research framework: aviation and weather inputs, integrated dataset, planned prediction and optimization](assets/research_framework.svg)
+
 ## Research objectives
 
 OpenAeroOps investigates airport operational reliability through statistical learning, machine learning, simulation and optimization. The initial case study is Helsinki Airport (EFHK), with European airport data providing comparative context.
 
 ## Research status — 7 December 2026
 
-Initial acquisition and file-level readability and date validation completed on CSC Roihu. Integrated dataset construction and predictive model evaluation remain pending.
+Initial acquisition and file-level readability and date validation completed on CSC Roihu. The integrated Helsinki airport-day dataset has now been constructed successfully. Predictive model evaluation remains pending.
 
 | Measure | Observed value |
 |---|---:|
@@ -20,6 +22,24 @@ Initial acquisition and file-level readability and date validation completed on 
 | Invalid Helsinki timestamps | 0 |
 
 Aviation traffic and departure delay coverage: January 2020 through October 2026. Slot adherence extends through 15 November 2026; weather extends through 6 December 2026. Initial validation ran on CSC Roihu (Slurm job 3743547). Counts are table rows, not unique flights; detailed missingness and key uniqueness checks remain necessary.
+
+![Confirmed data coverage and Helsinki pilot findings](results/figures/data_evidence.svg)
+
+### Integrated Helsinki dataset
+
+The integration run (CSC Roihu Slurm job 3743904) produced **2,496 daily observations and 18 columns**, from 2020-01-01 to 2026-10-31 inclusive.
+
+| Quality measure | Result |
+|---|---:|
+| Valid daily departure-delay targets | 2,496 / 2,496 |
+| Days with weather observations | 2,496 / 2,496 |
+| Missing temperature, wind-speed or visibility aggregates | 0 |
+| Missing reported daily maximum gust | 2,036 days (81.57%) |
+
+Gust missingness is preserved. Complete daily aggregates do not imply that every original METAR observation is complete.
+
+- [Integration quality report (transcribed from the Roihu output)](results/helsinki_daily_quality.json)
+- [Exploratory analysis script](scripts/analyze_helsinki.py) — annual weighted delay, delay time series, monthly heatmap and observed weather associations. Execution and publication of these figures are pending.
 
 ### 2025 Helsinki pilot
 
@@ -68,6 +88,7 @@ export AERO_ROOT=/path/to/research/workspace
 python scripts/download_data.py
 python scripts/validate_data.py
 python scripts/build_helsinki.py
+python scripts/analyze_helsinki.py
 ```
 
-On CSC Roihu use the existing Python data module and a CPU compute allocation for full processing. Skip acquisition if the source files are already present. The integration script writes `data/processed/helsinki_daily.parquet` and `results/helsinki_daily_quality.json` under the research workspace. Repository scripts are prepared for reproducibility; the expanded validator and integration script have not yet been executed against the actual data. The reported validation CSV was transcribed from the earlier successful Roihu run.
+On CSC Roihu use the existing Python data module and a CPU compute allocation for full processing. Skip acquisition if the source files are already present. The integration script writes `data/processed/helsinki_daily.parquet` and `results/helsinki_daily_quality.json` under the research workspace. The integration script has been executed successfully on the actual Roihu dataset; the expanded validator and new exploratory analysis script have not yet been run there. The architecture figure describes planned analytics and optimization, not completed features. The reported validation CSV was transcribed from the earlier successful Roihu run.
