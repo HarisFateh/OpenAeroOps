@@ -1,0 +1,15 @@
+# Research log
+
+## 2026-12-07 — Initial data acquisition
+
+- CSC Roihu workspace and Python data environment established.
+- Three 2025 pilot aviation files acquired and inspected. Airport traffic and all-cause departure delay tables had no duplicate airport-date keys in the initial check. Arrival ATFM was readable using Latin-1 fallback after UTF-8 and CP1252 decoding errors.
+- Helsinki had 365 departure-delay reporting days in the 2025 pilot and a weighted mean of 10.84 minutes per covered departure.
+- All 35 expected EUROCONTROL annual files downloaded for 2020–2026, with no reported failures.
+- Seven EFHK weather files acquired, containing 121,449 observation rows before quality filtering.
+
+## 2026-12-07 — Historical readability and date validation
+
+Slurm job 3743547 completed initial checks of all 42 files: 3,851,783 total source rows and no invalid Helsinki timestamps. Traffic and all-cause departure-delay archives cover 2,496 Helsinki days through 2026-10-31. The 2026 weather and slot-adherence archives extend beyond the common aviation window.
+
+Evidence: terminal output from research runs, transcribed in results/acquisition_summary.csv and results/validation_reported_2026-12-07.csv. The original machine-generated report remains on Roihu. This is not yet a full duplicate, missingness or reporting-quality audit. No integrated dataset or machine learning experiment has yet been evaluated.
