@@ -1,0 +1,20 @@
+{
+  "airport_days": 50640,
+  "days_with_reports": 50490,
+  "missing_by_column": {
+    "date": 0,
+    "reports": 150,
+    "unique_times": 150,
+    "temperature_mean_c": 150,
+    "temperature_min_c": 150,
+    "wind_max_ms": 150,
+    "gust_max_ms": 40449,
+    "visibility_min_km": 150,
+    "subzero_observation_fraction": 150,
+    "low_visibility_observation_fraction": 150,
+    "temp_valid": 150,
+    "wind_valid": 150,
+    "visibility_valid": 150,
+    "airport": 0
+  }
+}
