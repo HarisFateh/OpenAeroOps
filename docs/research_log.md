@@ -19,3 +19,7 @@ Evidence: terminal output from research runs, transcribed in results/acquisition
 Slurm job 3743904 successfully created the airport-day Parquet dataset from 2020-01-01 through 2026-10-31: 2,496 rows and 18 columns. All dates had valid delay targets and weather observations. The daily reported maximum gust field was missing on 2,036 days; it was retained as missing. All other integrated fields had zero missing values. See results/helsinki_daily_quality.json (transcribed from the printed run summary).
 
 Published the research framework and descriptive acquisition figure. Added an exploratory analysis script to generate historical delay and observed-weather figures; it has not yet been executed on Roihu. Predictive models and operational optimization remain planned.
+
+## 2026-12-07 — EDA and CPU forecasting
+
+EDA jobs 3743992 and 3744055 completed, with 431,153 covered departures and 11.1645 weighted delay minutes. CPU forecast job 3744085 completed. Validation-selected calendar and lagged-weather Random Forest achieved test MAE 3.3313 minutes on 304 days versus 3.9980 for the selected historical mean baseline. All reported test metrics are archived; no retrospective test-set model selection. Published summary figures reconstructed from printed output. European GPU preparation and neural training scripts added; actual GPU execution and private Allas backup are pending.
