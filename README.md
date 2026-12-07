@@ -154,13 +154,13 @@ The preparation run retained 206,355 examples across 95 airports (147,578 traini
 | Calendar + airport embeddings | 5.2026 | 5.6928 | 16.6206 | 3.8768 |
 | Calendar + delayed operational archive | 5.3674 | 5.9607 | 16.5851 | 3.8134 |
 
-All metrics are in minutes. The calendar model has lower pooled validation MAE; delayed archive features did not improve pooled test MAE. These GPU models do not use weather. The Helsinki-specific CPU benchmark achieved a lower Helsinki test MAE, but training protocols and features differ. Airport-mean baseline values are not in the supplied stdout and must be obtained from the full local summary before claiming neural-model improvement. High pooled RMSE motivates a tail-error and per-airport analysis. Operational archive latency remains an assumption.
+All metrics are in minutes. The calendar model has lower pooled validation MAE; delayed archive features did not improve pooled test MAE. These GPU models do not use weather. The Helsinki-specific CPU benchmark achieved a lower Helsinki test MAE, but training protocols and features differ. The full local summary subsequently confirmed the airport-mean baseline test MAE of 6.666769 minutes; calendar and delayed-archive neural networks reduced this by 14.61% and 10.59%, respectively. High pooled RMSE motivates a tail-error and per-airport analysis. Operational archive latency remains an assumption.
 
 - [GPU metrics](results/multi_airport_gpu_v1/metrics_reported.csv)
 - [Learning curve data](results/multi_airport_gpu_v1/learning_curves_reported.csv)
 - [Run provenance](results/multi_airport_gpu_v1/run_reported.json)
 
-Allas access was confirmed by the researcher; upload of the completed experiment snapshot is pending verification.
+An initial Allas snapshot was confirmed by the researcher. Later experiment artifacts still need a fresh backup.
 
 ## Finland flight-network expansion
 
@@ -208,4 +208,27 @@ Roihu GH200 job 3745148 trained on 36,094 eligible airport-days, validated on 7,
 - [Spatiotemporal graph benchmark](scripts/train_finland_weather_graph_gpu.py) (new, unexecuted): training-only weather-correlation adjacency, matched isolated-GRU ablation and climatology. Same cohort as v1; reused 2026 evaluation is exploratory, not a fresh independent test.
 - [Monitoring allocation prototype](scripts/optimize_weather_monitoring.py) (new, unexecuted): fixed hypothetical five-airport daily monitoring budget, binary optimization of predicted hazard coverage. Retrospective observation eligibility is used for evaluation; not a flight recovery or deployable staffing model.
 
-Official monthly passenger acquisition/training output has not yet been received.
+Official monthly passenger acquisition and forecasting completed.
+
+### Graph learning, passenger demand and monitoring allocation
+
+| Weather model | 2026 Brier | Average precision | ROC-AUC |
+|---|---:|---:|---:|
+| Climatology | 0.108426 | 0.202072 | 0.644488 |
+| Isolated GRU | 0.106286 | 0.234812 | 0.681047 |
+| Graph GRU | 0.105792 | 0.245687 | 0.683638 |
+
+Graph GRU was selected on 2025 validation (Brier 0.110400, epoch 13); the matched isolated model selected epoch 21. Graph Brier improvement over climatology is 2.43%, and over isolated GRU 0.46%. This is single-seed exploratory comparison on reused 2026 data, not a new held-out evaluation or evidence of operational safety.
+
+Statistics Finland table 12ib returned 1,880 monthly observations (20 airports, 94 months, 2019-01 through 2026-10, no missing passenger counts). Seasonal naive was selected on validation, with test pooled WAPE 6.67% and airport-macro WAPE 110.68%. Random Forest test pooled WAPE was 11.95%, macro WAPE 33.80%; it was not selected on validation. Jobs 3745152 and 3745226 reported identical metrics.
+
+The five-slot monitoring optimization (job 3745221) captured 295 of 870 observed events for climatology and 294 for Graph GRU across 1,700 slots each. The model's improved probabilistic score did not translate into improved capture under the chosen budget. No operational or economic benefit is claimed.
+
+- [Graph metrics](results/finland_weather_graph_v1/metrics_reported.csv)
+- [Passenger metrics](results/finland_passengers_v1/metrics_reported.csv)
+- [Monitoring metrics](results/finland_monitoring_v1/metrics_reported.csv)
+- [European baseline](results/multi_airport_gpu_v1/baseline_reported.csv)
+
+### Interactive local research dashboard
+
+Run `python3 scripts/build_dashboard.py` with `AERO_ROOT` set and all completed experiment outputs present. The script generates a standalone HTML dashboard in `$AERO_ROOT/results/dashboard/index.html`. It includes delay benchmarks, passenger metrics, weather-model comparison, airport coverage and a retrospective date/model/budget monitoring replay. The browser uses sorting to solve the uniform-cost allocation; ties may differ from the MILP solver. No network service, live data or model inference is involved. Keep the generated HTML private pending source redistribution review. The dashboard implementation has not yet been tested on the actual Roihu artifacts. Cloud deployment remains pending.
