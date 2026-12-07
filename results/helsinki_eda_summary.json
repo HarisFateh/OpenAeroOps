@@ -1,0 +1,17 @@
+{
+  "rows": 2496,
+  "valid_target_days": 2496,
+  "weighted_mean_delay_min": 11.16453233538906,
+  "daily_delay_median_min": 9.459166533793958,
+  "daily_delay_p90_min": 17.439784115138593,
+  "daily_delay_max_min": 105.90954545454547,
+  "max_delay_date": "2024-04-23",
+  "covered_departures": 431153,
+  "total_delay_minutes": 4813621.61,
+  "weather_spearman": {
+    "temperature_mean_c": -0.09216685701923213,
+    "wind_mean_ms": -0.013801225157652933,
+    "wind_max_ms": -0.005545997049085262,
+    "visibility_min_km": -0.13103300038174842
+  }
+}
