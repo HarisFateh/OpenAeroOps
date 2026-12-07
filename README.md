@@ -161,3 +161,17 @@ All metrics are in minutes. The calendar model has lower pooled validation MAE; 
 - [Run provenance](results/multi_airport_gpu_v1/run_reported.json)
 
 Allas access was confirmed by the researcher; upload of the completed experiment snapshot is pending verification.
+
+## Finland flight-network expansion
+
+Acquisition completed for all 57 monthly OPDI flight lists (January 2022–September 2026): 72,267,151 source rows and 739,028 Finland-connected rows before deduplication and coverage validation. Fourteen Finavia traffic-statistics workbooks were also acquired, including historical airport statistics for 1998–2025. Regional METAR acquisition is in progress.
+
+| Year | Finland-connected source rows |
+|---|---:|
+| 2022 | 139,520 |
+| 2023 | 149,190 |
+| 2024 | 163,588 |
+| 2025 | 162,501 |
+| 2026 (Jan–Sep) | 124,229 |
+
+See the [reported monthly acquisition counts](results/finland/opdi_monthly_coverage_reported.csv), [flight-network integration script](scripts/build_finland_network.py) and [Finavia workbook inspection script](scripts/inspect_finavia.py). Integration has not yet been executed. OPDI observation records are not official complete traffic counts or scheduled delay labels. First/last detection span is not actual gate-to-gate duration. Airport coverage, duplicate keys and missing observations require validation.
