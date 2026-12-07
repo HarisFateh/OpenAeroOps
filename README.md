@@ -182,4 +182,17 @@ Initial route integration retained 496,363 two-endpoint flight-day records, incl
 
 All 20 selected Finnish airport weather stations have observations, but some station-years have gaps. See the [weather acquisition summary](results/finland/metar_acquisition_reported.json), [network audit](results/finland_network_v1/audit_reported.json), and [airport counts](results/finland_network_v1/airport_summary_reported.csv).
 
-Next: [retain valid individual endpoints and reconcile with official Finavia statistics](scripts/reconcile_finland_traffic.py), and [aggregate national METAR data](scripts/build_finland_weather.py). These new scripts have not yet been executed. Regional delay labels remain unavailable; official monthly movements and OPDI observed movements must not be interpreted as delays. No regional forecasting performance is claimed.
+Next: [retain valid individual endpoints and reconcile with official Finavia statistics](scripts/reconcile_finland_traffic.py), and [aggregate national METAR data](scripts/build_finland_weather.py). Both scripts completed successfully (Roihu jobs 3745043 and 3745044). Regional delay labels remain unavailable; official monthly movements and OPDI observed movements must not be interpreted as delays. No regional forecasting performance is claimed.
+
+### National data quality and next experiments
+
+![OPDI coverage comparison](results/figures/finland_coverage_comparison.svg)
+
+Endpoint-preserving integration retained all 739,028 Finland-connected rows and yielded observations at 19 selected airports. Comparison against 162 official airport-months reveals major regional coverage gaps: Helsinki's observed/all-movement ratio is 93.5%, but several regional airports have zero observed movements in matched 2026 months despite nonzero Finavia counts. Sources: OPDI and Finavia Corp. These ratios are not detection probabilities. The official workbook parser extracted 4,812 records. Daily METAR aggregation produced 50,640 airport-days with reports on 50,490 (99.70%).
+
+- [Official traffic comparison](results/finland_network_v2/comparison_reported.csv)
+- [Weather aggregation quality](results/finland_weather_v1/quality_reported.json)
+- [GPU weather-event benchmark](scripts/train_finland_weather_gpu.py): GRU and Transformer compared with airport-month climatology and lag-2 persistence, using only historical weather through day t-2. The event is a research proxy (observed visibility below 1 km or maximum wind at least 15 m/s), not an operational threshold or delay label.
+- [Official monthly passenger acquisition](scripts/download_statfin_passengers.py) and [forecast benchmark](scripts/train_finland_passengers.py): Statistics Finland table 12ib, chronological evaluation with seasonal-naive baseline and validation-based selection. Monthly reporting latency and revisions are assumed, not independently verified.
+
+New benchmark scripts are implemented but execution is pending. Regional flight-delay labels remain unavailable.
