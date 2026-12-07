@@ -1,0 +1,9 @@
+model,split,n,event_rate,brier,average_precision,roc_auc
+airport_month_climatology,validation,7291,0.135372,0.112275,0.232896,0.659173
+airport_month_climatology,test,6800,0.127941,0.108426,0.202072,0.644488
+lag2_persistence,validation,7291,0.135372,0.200674,0.166964,0.570537
+lag2_persistence,test,6800,0.127941,0.197794,0.150303,0.556557
+gru,validation,7291,0.135372,0.110475,0.253722,0.690127
+gru,test,6800,0.127941,0.106106,0.236752,0.680841
+transformer,validation,7291,0.135372,0.110978,0.246145,0.686057
+transformer,test,6800,0.127941,0.106289,0.230805,0.685351
