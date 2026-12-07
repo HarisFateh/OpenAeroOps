@@ -164,7 +164,7 @@ Allas access was confirmed by the researcher; upload of the completed experiment
 
 ## Finland flight-network expansion
 
-Acquisition completed for all 57 monthly OPDI flight lists (January 2022–September 2026): 72,267,151 source rows and 739,028 Finland-connected rows before deduplication and coverage validation. Fourteen Finavia traffic-statistics workbooks were also acquired, including historical airport statistics for 1998–2025. Regional METAR acquisition is in progress.
+Acquisition completed for all 57 monthly OPDI flight lists (January 2022–September 2026): 72,267,151 source rows and 739,028 Finland-connected rows before deduplication and coverage validation. Fourteen Finavia traffic-statistics workbooks were also acquired, including historical airport statistics for 1998–2025. Regional METAR acquisition completed: 140 files, 2,421,171 observation rows, all 20 selected stations.
 
 | Year | Finland-connected source rows |
 |---|---:|
@@ -174,4 +174,12 @@ Acquisition completed for all 57 monthly OPDI flight lists (January 2022–Septe
 | 2025 | 162,501 |
 | 2026 (Jan–Sep) | 124,229 |
 
-See the [reported monthly acquisition counts](results/finland/opdi_monthly_coverage_reported.csv), [flight-network integration script](scripts/build_finland_network.py) and [Finavia workbook inspection script](scripts/inspect_finavia.py). Integration has not yet been executed. OPDI observation records are not official complete traffic counts or scheduled delay labels. First/last detection span is not actual gate-to-gate duration. Airport coverage, duplicate keys and missing observations require validation.
+See the [reported monthly acquisition counts](results/finland/opdi_monthly_coverage_reported.csv), [flight-network integration script](scripts/build_finland_network.py) and [Finavia workbook inspection script](scripts/inspect_finavia.py). Initial network integration completed (Roihu job 3744905). OPDI observation records are not official complete traffic counts or scheduled delay labels. First/last detection span is not actual gate-to-gate duration. Airport coverage, duplicate keys and missing observations require validation.
+
+### Finnish network coverage and data quality
+
+Initial route integration retained 496,363 two-endpoint flight-day records, including 45,389 domestic records and 2,335 distinct directional origin–destination pairs. The 242,665 excluded rows had invalid endpoint keys or scope. Some airports have very low or zero observed movements, which cannot be treated as true traffic counts. The 34,680 airport-day grid contains 22,409 days with zero observed movements under the two-endpoint rule.
+
+All 20 selected Finnish airport weather stations have observations, but some station-years have gaps. See the [weather acquisition summary](results/finland/metar_acquisition_reported.json), [network audit](results/finland_network_v1/audit_reported.json), and [airport counts](results/finland_network_v1/airport_summary_reported.csv).
+
+Next: [retain valid individual endpoints and reconcile with official Finavia statistics](scripts/reconcile_finland_traffic.py), and [aggregate national METAR data](scripts/build_finland_weather.py). These new scripts have not yet been executed. Regional delay labels remain unavailable; official monthly movements and OPDI observed movements must not be interpreted as delays. No regional forecasting performance is claimed.
