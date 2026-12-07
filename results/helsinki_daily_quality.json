@@ -1,0 +1,28 @@
+{
+  "airport": "EFHK",
+  "rows": 2496,
+  "start": "2020-01-01 00:00:00+00:00",
+  "end": "2026-10-31 00:00:00+00:00",
+  "valid_delay_days": 2496,
+  "weather_days": 2496,
+  "missing_by_column": {
+    "airport_icao": 0,
+    "date": 0,
+    "FLT_DEP_1": 0,
+    "FLT_ARR_1": 0,
+    "FLT_DEP_IFR_2": 0,
+    "DLY_ALL_PRE_2": 0,
+    "weather_reports": 0,
+    "weather_unique_times": 0,
+    "temperature_mean_c": 0,
+    "temperature_min_c": 0,
+    "wind_mean_ms": 0,
+    "wind_max_ms": 0,
+    "reported_gust_max_ms": 2036,
+    "visibility_min_km": 0,
+    "temperature_observations": 0,
+    "wind_observations": 0,
+    "visibility_observations": 0,
+    "mean_departure_delay_min": 0
+  }
+}
