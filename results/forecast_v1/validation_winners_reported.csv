@@ -1,0 +1,5 @@
+scenario,model,n_days,mae,rmse,bias,r2
+calendar_lagged_weather,random_forest,365,3.256277,4.412447,-0.535659,0.100961
+baseline,historical_mean,365,3.329902,4.654307,-0.080421,-0.000299
+calendar_only,xgboost,365,3.396667,4.607209,-0.000782,0.019843
+archive_lag30_assumed,xgboost,365,3.550702,4.602416,1.339595,0.021882
