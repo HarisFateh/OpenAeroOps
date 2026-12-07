@@ -13,3 +13,9 @@
 Slurm job 3743547 completed initial checks of all 42 files: 3,851,783 total source rows and no invalid Helsinki timestamps. Traffic and all-cause departure-delay archives cover 2,496 Helsinki days through 2026-10-31. The 2026 weather and slot-adherence archives extend beyond the common aviation window.
 
 Evidence: terminal output from research runs, transcribed in results/acquisition_summary.csv and results/validation_reported_2026-12-07.csv. The original machine-generated report remains on Roihu. This is not yet a full duplicate, missingness or reporting-quality audit. No integrated dataset or machine learning experiment has yet been evaluated.
+
+## 2026-12-07 — Integrated Helsinki dataset
+
+Slurm job 3743904 successfully created the airport-day Parquet dataset from 2020-01-01 through 2026-10-31: 2,496 rows and 18 columns. All dates had valid delay targets and weather observations. The daily reported maximum gust field was missing on 2,036 days; it was retained as missing. All other integrated fields had zero missing values. See results/helsinki_daily_quality.json (transcribed from the printed run summary).
+
+Published the research framework and descriptive acquisition figure. Added an exploratory analysis script to generate historical delay and observed-weather figures; it has not yet been executed on Roihu. Predictive models and operational optimization remain planned.
