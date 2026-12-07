@@ -1,0 +1,7 @@
+model,split,n,event_rate,brier,average_precision,roc_auc
+climatology,validation,7291,0.135372,0.112275,0.232896,0.659173
+climatology,test,6800,0.127941,0.108426,0.202072,0.644488
+isolated_gru,validation,7291,0.135372,0.110442,0.253346,0.692532
+isolated_gru,test,6800,0.127941,0.106286,0.234812,0.681047
+graph_gru,validation,7291,0.135372,0.1104,0.256083,0.691281
+graph_gru,test,6800,0.127941,0.105792,0.245687,0.683638
