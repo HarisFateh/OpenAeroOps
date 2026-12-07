@@ -1,0 +1,15 @@
+{
+  "job": 3744451,
+  "gpu": "NVIDIA GH200 120GB",
+  "torch": "2.13.0+cu130",
+  "airports": 95,
+  "train_rows": 147578,
+  "validation_rows": 33296,
+  "test_rows": 25481,
+  "best_epochs": {
+    "calendar": 22,
+    "archive_lag60_assumed": 14
+  },
+  "provenance": "Transcribed from reported Roihu stdout; full machine-generated summary including baseline is not yet available.",
+  "archive_availability": "60-day lag assumed, not verified"
+}
