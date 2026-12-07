@@ -10,7 +10,7 @@ OpenAeroOps investigates airport operational reliability through statistical lea
 
 ## Research status — 7 December 2026
 
-Initial acquisition and file-level readability and date validation completed on CSC Roihu. The integrated Helsinki airport-day dataset has now been constructed successfully. Predictive model evaluation remains pending.
+Initial acquisition and file-level readability and date validation completed on CSC Roihu. The integrated Helsinki airport-day dataset has now been constructed successfully. Initial exploratory analysis and chronological CPU forecasting benchmark completed.
 
 | Measure | Observed value |
 |---|---:|
@@ -39,7 +39,7 @@ The integration run (CSC Roihu Slurm job 3743904) produced **2,496 daily observa
 Gust missingness is preserved. Complete daily aggregates do not imply that every original METAR observation is complete.
 
 - [Integration quality report (transcribed from the Roihu output)](results/helsinki_daily_quality.json)
-- [Exploratory analysis script](scripts/analyze_helsinki.py) — annual weighted delay, delay time series, monthly heatmap and observed weather associations. Execution and publication of these figures are pending.
+- [Exploratory analysis script](scripts/analyze_helsinki.py) — annual weighted delay, delay time series, monthly heatmap and observed weather associations. Executed on Roihu; the annual figure and summary below are transcribed from the reported output.
 
 ### 2025 Helsinki pilot
 
@@ -91,11 +91,11 @@ python scripts/build_helsinki.py
 python scripts/analyze_helsinki.py
 ```
 
-On CSC Roihu use the existing Python data module and a CPU compute allocation for full processing. Skip acquisition if the source files are already present. The integration script writes `data/processed/helsinki_daily.parquet` and `results/helsinki_daily_quality.json` under the research workspace. The integration script has been executed successfully on the actual Roihu dataset; the expanded validator and new exploratory analysis script have not yet been run there. The architecture figure describes planned analytics and optimization, not completed features. The reported validation CSV was transcribed from the earlier successful Roihu run.
+On CSC Roihu use the existing Python data module and a CPU compute allocation for full processing. Skip acquisition if the source files are already present. The integration script writes `data/processed/helsinki_daily.parquet` and `results/helsinki_daily_quality.json` under the research workspace. The integration script has been executed successfully on the actual Roihu dataset; the exploratory analysis and CPU forecasting scripts have also run successfully; the expanded validator remains pending. The architecture figure describes planned analytics and optimization, not completed features. The reported validation CSV was transcribed from the earlier successful Roihu run.
 
 ## Forecast benchmark v1
 
-The [training script](scripts/train_forecast.py) is implemented; execution on the real Helsinki data is pending. It compares historical baselines, Ridge, Random Forest, histogram gradient boosting, XGBoost and LightGBM across calendar-only, lagged-weather and assumed 30-day operational-archive availability scenarios. A shared warm-up exclusion ensures comparable evaluation dates. Training uses 2020–2024, selection uses 2025 validation MAE, and models are refitted through 2025 before evaluation on the available 2026 test period.
+The [training script](scripts/train_forecast.py) was executed successfully on CSC Roihu (job 3744085). It compares historical baselines, Ridge, Random Forest, histogram gradient boosting, XGBoost and LightGBM across calendar-only, lagged-weather and assumed 30-day operational-archive availability scenarios. A shared warm-up exclusion ensures comparable evaluation dates. Training uses 2020–2024, selection uses 2025 validation MAE, and models are refitted through 2025 before evaluation on the available 2026 test period.
 
 The prediction cutoff is midnight UTC on the target day. Historical weather is lagged by at least two days; archived operational variables are lagged by at least 30 days. Actual archive reporting latency is unknown, so this is a retrospective benchmark rather than a verified operational forecast. Test metrics must not drive further tuning of this benchmark.
 
@@ -104,3 +104,41 @@ python scripts/train_forecast.py
 ```
 
 Metrics, validation winners and figures are saved to `$AERO_ROOT/results/forecast_v1/`; selected models are saved locally under `$AERO_ROOT/models/forecast_v1/`. The existing small daily dataset is appropriate for CPU models; larger multi-airport and flight-level experiments are planned before GPU-intensive training.
+
+### Measured results
+
+![Annual weighted departure delay](results/figures/annual_delay_reported.svg)
+
+Across 2,496 days, 431,153 covered departures generated 4,813,621.61 reported delay minutes (weighted mean 11.16 minutes). The daily median was 9.46 minutes and the 90th percentile 17.44 minutes. Weather Spearman correlations were weak (absolute coefficients at most 0.132 among the four reported variables); these are descriptive associations, not causal estimates.
+
+![Chronological forecast benchmark](results/figures/forecast_benchmark.svg)
+
+| Model selected on validation | Test MAE (min) | Test RMSE (min) |
+|---|---:|---:|
+| Historical mean | 3.9980 | 5.7303 |
+| Calendar XGBoost | 3.4659 | 4.8763 |
+| Calendar + lagged weather Random Forest | 3.3313 | 4.5855 |
+| Delayed archive XGBoost | 3.4753 | 4.6705 |
+
+The weather model reduced MAE by approximately 16.7% relative to the selected historical-mean baseline. The archive Random Forest scored 3.1731 on the test set but was not selected on validation. Do not select or tune on the test period. Reporting latency is not verified; these are retrospective benchmarks.
+
+- [Annual summary](results/helsinki_annual_reported.csv)
+- [EDA summary](results/helsinki_eda_summary.json)
+- [Validation-selected models](results/forecast_v1/validation_winners_reported.csv)
+- [All test metrics](results/forecast_v1/test_metrics_reported.csv)
+
+The tables and figures are reconstructed from the printed experiment summaries; original machine-generated artifacts remain on Roihu.
+
+## European multi-airport GPU benchmark (implemented, execution pending)
+
+The [preparation script](scripts/prepare_multi_airport.py) audits 776,115 source departure-delay rows and creates exact-date lagged features. The [GPU script](scripts/train_multi_airport_gpu.py) trains airport-embedding neural networks against an airport-specific historical mean baseline. Calendar-only and delayed-archive models are evaluated separately, on common eligible rows. Archive availability at 60 days is assumed, not verified. Weather is not yet incorporated into the European model. Validation selects the stopping epoch; test results are descriptive and must not be used for tuning. This is a new benchmark with different feature availability and coverage; direct comparisons to the Helsinki CPU experiment require matched dates and protocols.
+
+On Roihu CPU:
+```bash
+python scripts/prepare_multi_airport.py
+```
+On Roihu GPU, using the CSC python-pytorch module and a Slurm GPU allocation:
+```bash
+python scripts/train_multi_airport_gpu.py
+```
+Training outputs and checkpoints remain in the project workspace. Use private project Allas storage for research snapshots; public redistribution requires checking upstream terms.
