@@ -51,3 +51,23 @@ The delay target is total reported pre-departure delay divided by covered depart
 ## License and scope
 
 MIT software license. Upstream data is subject to its own terms; raw datasets are not redistributed. Independent research, not a safety-certified or operational airline product.
+
+## Reproduce the research
+
+- [Data provenance](docs/data_sources.md)
+- [Experimental methodology](docs/methodology.md)
+- [Dated research log](docs/research_log.md)
+- [Acquisition and pilot results](results/acquisition_summary.csv)
+- [42-file validation report](results/validation_reported_2026-12-07.csv)
+
+From the repository root, using Python 3.12:
+
+```bash
+pip install -r requirements.txt
+export AERO_ROOT=/path/to/research/workspace
+python scripts/download_data.py
+python scripts/validate_data.py
+python scripts/build_helsinki.py
+```
+
+On CSC Roihu use the existing Python data module and a CPU compute allocation for full processing. Skip acquisition if the source files are already present. The integration script writes `data/processed/helsinki_daily.parquet` and `results/helsinki_daily_quality.json` under the research workspace. Repository scripts are prepared for reproducibility; the expanded validator and integration script have not yet been executed against the actual data. The reported validation CSV was transcribed from the earlier successful Roihu run.
