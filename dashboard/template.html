@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenAeroOps | Finland aviation research</title>
+<style>
+:root{color-scheme:light;--ink:#172e40;--muted:#60717e;--accent:#26776e;--line:#dce4e8}
+*{box-sizing:border-box}body{margin:0;background:#f5f7f8;color:var(--ink);font:15px/1.5 system-ui,sans-serif}
+header{background:#fff;border-bottom:1px solid var(--line);padding:24px max(24px,calc((100vw - 1200px)/2))}
+header h1{margin:0;font-size:27px;letter-spacing:-.7px}header p{margin:5px 0;color:var(--muted)}
+main{max-width:1200px;margin:auto;padding:24px}.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.panel,.kpi{background:white;border:1px solid var(--line);border-radius:8px;padding:20px;margin-bottom:16px}
+.kpi strong{display:block;font-size:27px}.kpi span,.note,small{color:var(--muted)}
+h2{font-size:20px;margin:0 0 12px}h3{font-size:16px;margin:16px 0 8px}p{margin:7px 0}
+.controls{display:flex;flex-wrap:wrap;gap:18px;align-items:end;margin:16px 0}
+label{display:flex;flex-direction:column;gap:5px;font-weight:600}select,input{font:inherit;padding:7px;color:var(--ink)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{text-align:right;padding:8px;border-bottom:1px solid var(--line)}th:first-child,td:first-child{text-align:left}th{font-size:12px;color:var(--muted)}.scroll{overflow-x:auto}
+.bar{display:flex;align-items:center;gap:10px;margin:7px 0}.bar span{width:62px;flex-shrink:0}.track{flex:1;background:#edf1f3;height:14px;border-radius:2px}.fill{height:100%;background:#55798b;border-radius:2px}.picked .fill{background:var(--accent)}.bar b{width:66px;text-align:right;font-size:13px;font-variant-numeric:tabular-nums}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:16px}
+footer{padding:10px 0;color:var(--muted);font-size:12px}
+</style></head>
+<body><header><h1>OpenAeroOps <small style="font-size:13px;font-weight:500">/ Finland</small></h1><p>Airport operations research · retrospective experimental dashboard</p></header>
+<main><div class="kpis" id="kpis"></div>
+<section class="panel"><h2>Historical weather-risk monitoring</h2><p class="note">Select a date and model to replay a historical weather-proxy prediction. This is not a live forecast or an aviation safety system.</p>
+<div class="controls"><label>Evaluation date<select id="date"></select></label><label>Forecast model<select id="model"><option value="graph_gru">Graph GRU</option><option value="isolated_gru">Isolated GRU</option><option value="climatology">Climatology</option></select></label><label>Daily monitoring slots: <span id="budgetLabel">5</span><input id="budget" type="range" min="1" max="20" value="5"></label></div>
+<div class="two"><div><h3>Predicted event probability</h3><div id="ranking"></div></div><div><h3>Monitoring replay</h3><div id="replay"></div><h3>Full evaluation period</h3><div id="overall"></div><p class="note">Green bars indicate the selected airports. Historical observation eligibility is used; real operational feasibility and costs are not modelled. Uniform monitoring cost means sorting probabilities solves this allocation objective.</p></div></div></section>
+<div class="two"><section class="panel"><h2>Helsinki delay prediction</h2><div class="scroll" id="delay"></div></section><section class="panel"><h2>National weather model evaluation</h2><div class="scroll" id="weather"></div></section></div>
+<div class="two"><section class="panel"><h2>Official passenger forecast</h2><div class="scroll" id="passengers"></div><p class="note">Seasonal naive selected on 2025 validation. 2026 results do not change selection.</p></section><section class="panel"><h2>Observed flight coverage</h2><div id="coverage"></div><p class="note">OPDI / Finavia all movements, matched Jan–Sep 2026. Ratios compare observation scopes, not detection probabilities.</p></section></div>
+<footer>Sources: EUROCONTROL, IEM METAR, Finavia Corp., Statistics Finland. Experimental results generated on CSC Roihu. No live operational guidance.</footer></main>
+<script id="data" type="application/json">__DATA__</script>
+<script>
+"use strict";
+const D=JSON.parse(document.getElementById("data").textContent), $=id=>document.getElementById(id);
+function el(tag,txt){let e=document.createElement(tag);e.textContent=txt;return e}
+function table(id,headers,rows){const host=$(id);host.replaceChildren();let t=document.createElement("table"),h=document.createElement("tr");headers.forEach(v=>h.append(el("th",v)));t.append(h);rows.forEach(row=>{let r=document.createElement("tr");row.forEach(v=>r.append(el("td",v)));t.append(r)});host.append(t)}
+const num=(v,n=3)=>v==null?"—":Number(v).toFixed(n), pct=v=>v==null?"—":num(v*100,1)+"%";
+const names={historical_mean:"Historical mean",calendar_only:"Calendar",calendar_lagged_weather:"Calendar + weather",archive_lag30_assumed:"Delayed archive",airport_month_climatology:"Climatology",lag2_persistence:"Persistence",gru:"GRU",transformer:"Transformer",climatology:"Climatology",isolated_gru:"Isolated GRU",graph_gru:"Graph GRU",seasonal_naive:"Seasonal naive",ridge:"Ridge",random_forest:"Random forest",xgboost:"XGBoost"};
+for(let [n,v] of [["Airport weather stations",20],["METAR records","2,421,171"],["Finnish flight records","739,028"],["Official passenger months",1880]]){let b=document.createElement("div");b.className="kpi";b.append(el("span",n),el("strong",v));$("kpis").append(b)}
+table("delay",["Scenario / model","MAE (min)","RMSE (min)"],D.delay.map(r=>[(names[r.scenario]||r.scenario)+" / "+(names[r.model]||r.model),num(r.mae),num(r.rmse)]));
+table("weather",["Model","Brier ↓","AP ↑","AUC ↑"],D.weather.map(r=>[names[r.model]||r.model,num(r.brier,6),num(r.average_precision),num(r.roc_auc)]));
+table("passengers",["Model","WAPE","Airport WAPE"],D.passengers.map(r=>[names[r.model]||r.model,pct(r.wape),pct(r.airport_macro_wape)]));
+function bar(host,label,value,chosen){let b=document.createElement("div");b.className="bar"+(chosen?" picked":"");let track=document.createElement("div");track.className="track";let f=document.createElement("div");f.className="fill";f.style.width=Math.max(0,Math.min(100,value*100))+"%";track.append(f);b.append(el("span",label),track,el("b",pct(value)));host.append(b)}
+for(const r of D.coverage.sort((a,b)=>b.ratio_to_all-a.ratio_to_all))bar($("coverage"),r.airport,r.ratio_to_all,false);
+const groups=new Map();for(const r of D.predictions){if(!groups.has(r.date))groups.set(r.date,[]);groups.get(r.date).push(r)}
+for(const date of [...groups.keys()].sort()){let o=el("option",date);o.value=date;$("date").append(o)}
+function select(rows,m,k){return [...rows].sort((a,b)=>b[m]-a[m]||a.airport.localeCompare(b.airport)).slice(0,k)}
+function render(){const m=$("model").value,k=Number($("budget").value),rows=groups.get($("date").value)||[],chosen=select(rows,m,k),ids=new Set(chosen.map(r=>r.airport));$("budgetLabel").textContent=k;$("ranking").replaceChildren();for(const r of [...rows].sort((a,b)=>b[m]-a[m]))bar($("ranking"),r.airport,r[m],ids.has(r.airport));
+const sum=(rs,key)=>rs.reduce((s,r)=>s+Number(r[key]),0);
+table("replay",["Airport","Probability","Observed event"],chosen.map(r=>[r.airport,pct(r[m]),r.event?"Yes":"No"]));
+let result=[];for(const mod of ["climatology",m].filter((v,i,a)=>a.indexOf(v)===i)){let slots=0,captured=0,events=0;for(const rs of groups.values()){const q=select(rs,mod,k);slots+=q.length;captured+=sum(q,"event");events+=sum(rs,"event")}result.push([names[mod],slots,captured,events?pct(captured/events):"—"])}
+table("overall",["Model","Slots","Captured","Capture rate"],result)}
+for(const id of ["model","date","budget"])$(id).addEventListener("input",render);render();
+</script></body></html>
