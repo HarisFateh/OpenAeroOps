@@ -1,0 +1,34 @@
+{
+  "source_rows": 776115,
+  "valid_source_rows": 219298,
+  "usable_rows": 206355,
+  "airports": 95,
+  "excluded_unseen_airport_rows": 1278,
+  "features": [
+    "week_sin",
+    "week_cos",
+    "year_sin",
+    "year_cos",
+    "delay_lag60",
+    "departures_lag60",
+    "delay_lag67",
+    "departures_lag67",
+    "delay_lag90",
+    "departures_lag90"
+  ],
+  "archive_availability": "60-day reporting lag assumed, not verified",
+  "splits": {
+    "train": {
+      "rows": 147578,
+      "helsinki_rows": 1737
+    },
+    "validation": {
+      "rows": 33296,
+      "helsinki_rows": 365
+    },
+    "test": {
+      "rows": 25481,
+      "helsinki_rows": 304
+    }
+  }
+}
