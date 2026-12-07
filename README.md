@@ -92,3 +92,15 @@ python scripts/analyze_helsinki.py
 ```
 
 On CSC Roihu use the existing Python data module and a CPU compute allocation for full processing. Skip acquisition if the source files are already present. The integration script writes `data/processed/helsinki_daily.parquet` and `results/helsinki_daily_quality.json` under the research workspace. The integration script has been executed successfully on the actual Roihu dataset; the expanded validator and new exploratory analysis script have not yet been run there. The architecture figure describes planned analytics and optimization, not completed features. The reported validation CSV was transcribed from the earlier successful Roihu run.
+
+## Forecast benchmark v1
+
+The [training script](scripts/train_forecast.py) is implemented; execution on the real Helsinki data is pending. It compares historical baselines, Ridge, Random Forest, histogram gradient boosting, XGBoost and LightGBM across calendar-only, lagged-weather and assumed 30-day operational-archive availability scenarios. A shared warm-up exclusion ensures comparable evaluation dates. Training uses 2020–2024, selection uses 2025 validation MAE, and models are refitted through 2025 before evaluation on the available 2026 test period.
+
+The prediction cutoff is midnight UTC on the target day. Historical weather is lagged by at least two days; archived operational variables are lagged by at least 30 days. Actual archive reporting latency is unknown, so this is a retrospective benchmark rather than a verified operational forecast. Test metrics must not drive further tuning of this benchmark.
+
+```bash
+python scripts/train_forecast.py
+```
+
+Metrics, validation winners and figures are saved to `$AERO_ROOT/results/forecast_v1/`; selected models are saved locally under `$AERO_ROOT/models/forecast_v1/`. The existing small daily dataset is appropriate for CPU models; larger multi-airport and flight-level experiments are planned before GPU-intensive training.
