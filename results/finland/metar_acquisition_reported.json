@@ -1,0 +1,47 @@
+{
+  "stations": 20,
+  "files": 140,
+  "downloaded": 114,
+  "existing": 26,
+  "rows": 2421171,
+  "period": "2020-01-01 to 2026-12-06",
+  "known_incomplete_station_years": [
+    [
+      "EFLP",
+      2020,
+      335,
+      366
+    ],
+    [
+      "EFLP",
+      2021,
+      282,
+      365
+    ],
+    [
+      "EFKK",
+      2025,
+      363,
+      365
+    ],
+    [
+      "EFJY",
+      2020,
+      365,
+      366
+    ],
+    [
+      "EFKS",
+      2023,
+      337,
+      365
+    ],
+    [
+      "EFET",
+      2025,
+      360,
+      365
+    ]
+  ],
+  "provenance": "Transcribed from reported Roihu acquisition output; station-day coverage does not guarantee complete intraday observations."
+}
