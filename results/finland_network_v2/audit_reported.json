@@ -1,0 +1,10 @@
+{
+  "job": 3745043,
+  "valid_endpoint_rows": 739028,
+  "conflicting_rows_excluded": 0,
+  "airport_days": 34680,
+  "airports_with_any_observations": 19,
+  "official_records": 4812,
+  "matched_airport_months": 162,
+  "provenance": "Reported stdout; coverage ratios are not detection probabilities."
+}
