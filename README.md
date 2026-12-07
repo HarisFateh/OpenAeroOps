@@ -129,7 +129,7 @@ The weather model reduced MAE by approximately 16.7% relative to the selected hi
 
 The tables and figures are reconstructed from the printed experiment summaries; original machine-generated artifacts remain on Roihu.
 
-## European multi-airport GPU benchmark (implemented, execution pending)
+## European multi-airport GPU benchmark
 
 The [preparation script](scripts/prepare_multi_airport.py) audits 776,115 source departure-delay rows and creates exact-date lagged features. The [GPU script](scripts/train_multi_airport_gpu.py) trains airport-embedding neural networks against an airport-specific historical mean baseline. Calendar-only and delayed-archive models are evaluated separately, on common eligible rows. Archive availability at 60 days is assumed, not verified. Weather is not yet incorporated into the European model. Validation selects the stopping epoch; test results are descriptive and must not be used for tuning. This is a new benchmark with different feature availability and coverage; direct comparisons to the Helsinki CPU experiment require matched dates and protocols.
 
@@ -141,4 +141,23 @@ On Roihu GPU, using the CSC python-pytorch module and a Slurm GPU allocation:
 ```bash
 python scripts/train_multi_airport_gpu.py
 ```
-Training outputs and checkpoints remain in the project workspace. Use private project Allas storage for research snapshots; public redistribution requires checking upstream terms.
+The initial training run completed on NVIDIA GH200 (Roihu job 3744451, PyTorch 2.13.0+cu130). Training outputs and checkpoints remain in the project workspace. Use private project Allas storage for research snapshots; public redistribution requires checking upstream terms.
+
+### First GPU training results
+
+![Multi-airport validation learning curves](results/figures/gpu_learning_curves.svg)
+
+The preparation run retained 206,355 examples across 95 airports (147,578 training, 33,296 validation, 25,481 test). Of 776,115 source rows, only 219,298 passed initial validity checks; this substantial exclusion requires a dedicated audit before generalizing the findings.
+
+| Neural network | Validation MAE | Test MAE | Test RMSE | Helsinki test MAE |
+|---|---:|---:|---:|---:|
+| Calendar + airport embeddings | 5.2026 | 5.6928 | 16.6206 | 3.8768 |
+| Calendar + delayed operational archive | 5.3674 | 5.9607 | 16.5851 | 3.8134 |
+
+All metrics are in minutes. The calendar model has lower pooled validation MAE; delayed archive features did not improve pooled test MAE. These GPU models do not use weather. The Helsinki-specific CPU benchmark achieved a lower Helsinki test MAE, but training protocols and features differ. Airport-mean baseline values are not in the supplied stdout and must be obtained from the full local summary before claiming neural-model improvement. High pooled RMSE motivates a tail-error and per-airport analysis. Operational archive latency remains an assumption.
+
+- [GPU metrics](results/multi_airport_gpu_v1/metrics_reported.csv)
+- [Learning curve data](results/multi_airport_gpu_v1/learning_curves_reported.csv)
+- [Run provenance](results/multi_airport_gpu_v1/run_reported.json)
+
+Allas access was confirmed by the researcher; upload of the completed experiment snapshot is pending verification.
