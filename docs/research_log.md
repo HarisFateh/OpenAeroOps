@@ -31,3 +31,7 @@ Preparation job 3744230 produced 206,355 examples across 95 airports. Initial va
 ## 2026-12-07 — Finland flight-network data acquisition
 
 OPDI pilot job 3744783 succeeded. Full acquisition retained 739,028 Finland-connected source rows from 72,267,151 European rows across 57 monthly files (2022-01 to 2026-09). Finavia acquisition obtained 14 official Excel workbooks. Monthly counts were transcribed from researcher stdout. The network integration and Finavia schema inspection scripts are published but untested on the actual inputs. METAR acquisition continues. Scheduled flight delay labels for regional airports remain unavailable.
+
+## 2026-12-07 — Finnish national data reconciliation and weather-event GPU benchmark
+
+Reconciliation job 3745043 retained 739,028 endpoint records, extracted 4,812 official Finavia statistics and matched 162 airport-months. OPDI coverage remains inadequate at several regional airports. Weather aggregation job 3745044 produced 50,640 airport-days with reports on 50,490. GPU job 3745148 trained GRU and Transformer; validation-selected GRU achieved test Brier 0.106106 versus climatology 0.108426. Results and figures are transcribed from researcher stdout. A weather correlation graph ablation and illustrative monitoring-allocation optimization are implemented but not yet run. The existing 2026 evaluation period will be reused only for exploratory model comparison. Passenger experiment results remain pending.
