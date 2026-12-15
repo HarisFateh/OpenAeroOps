@@ -39,3 +39,10 @@ Reconciliation job 3745043 retained 739,028 endpoint records, extracted 4,812 of
 ## 2026-12-07 — Graph, demand and decision-support benchmarks
 
 Graph job 3745213 selected Graph GRU on validation; test Brier 0.105792 and AP 0.245687 on 6,800 airport-days. Isolated GRU test Brier 0.106286. Reused 2026 period and single-seed design limit inference. Official passenger acquisition returned 1,880 observations; jobs 3745152 and 3745226 reproduced the same metrics, with seasonal naive selected on validation. Monitoring job 3745221 captured 295 events for climatology versus 294 for Graph GRU at equal budget. European baseline summary confirmed pooled test MAE 6.666769. An earlier Allas snapshot was confirmed. New local dashboard builder and template committed; actual artifact execution pending. Only research metrics, not terminal authentication logs, are archived.
+
+
+## 2026-12-15 — AVIOGNOST strategy transition
+
+The research programme is being repositioned from airport-day forecasting and separate exploratory benchmarks towards a flight-level aviation intelligence platform. AVIOGNOST is the new working identity for the existing OpenAeroOps codebase; historical commits, datasets and results are retained. Formal trademark/domain clearance remains outstanding.
+
+The next priority is a small, authorised EUROCONTROL ADRR sample. Full acquisition, flight-level schema, trajectory models, digital-twin implementation and new GPU training are not yet completed. The strategy requires source-term review, sample validation, storage estimation and CPU baselines before scaling to GPU workloads. New documentation defines the staged research roadmap, architecture, acquisition runbook and CSC storage/compute plan.
