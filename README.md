@@ -1,14 +1,62 @@
-# OpenAeroOps
+# AVIOGNOST
 
-Open-source AI, predictive analytics and mathematical optimization for aviation operational intelligence and disruption management.
+**Aviation Intelligence, Simulation & Optimization Research**
 
-![OpenAeroOps research framework: aviation and weather inputs, integrated dataset, planned prediction and optimization](assets/research_framework.svg)
+AVIOGNOST is an evolving research platform for understanding, forecasting and improving aviation operations. It combines flight-level data engineering, trajectory learning, spatiotemporal network modelling, operational simulation and constrained decision optimization.
 
-## Research objectives
+> **Project transition:** AVIOGNOST is the new working identity for the research codebase previously presented as OpenAeroOps. Existing code, experiments, results and commit history are retained. The name is a working project identity, not a claim of trademark or domain clearance.
 
-OpenAeroOps investigates airport operational reliability through statistical learning, machine learning, simulation and optimization. The initial case study is Helsinki Airport (EFHK), with European airport data providing comparative context.
+![AVIOGNOST aviation intelligence research framework](assets/research_framework.svg)
 
-## Research status — 7 December 2026
+## Research vision
+
+Move from airport-day descriptive analytics towards a reproducible, flight-level aviation intelligence system:
+
+1. **Aviation data foundation** — acquire, validate and link flight, trajectory, weather, airport, route and airspace data.
+2. **Predictive intelligence** — estimate arrival-time deviation, trajectory evolution, congestion and disruption risk using transparent baselines and carefully validated machine learning.
+3. **Network intelligence** — represent airports, flights, aircraft, sectors, routes and weather as a time-dependent aviation network.
+4. **Operational digital twin** — replay historical operations and test clearly specified capacity, weather, airspace and aircraft-rotation scenarios.
+5. **Decision optimization** — evaluate feasible recovery and resource-allocation policies against operational constraints and measurable outcomes.
+
+The first geographic focus remains Finland and Helsinki, with European multi-airport data used for broader validation where source coverage permits.
+
+## Research principles
+
+- **Data before model scale:** inspect a representative sample, schema, coverage, licence and storage footprint before large acquisition or GPU training.
+- **No leakage:** every prediction task must declare its decision time and use only information genuinely available by that cutoff.
+- **Strong baselines first:** compare neural models with historical, statistical and gradient-boosting baselines on identical eligible examples.
+- **Chronological evaluation:** preserve untouched future test periods; use airport or region holdouts to test transfer.
+- **Evidence over claims:** report missingness, exclusions, uncertainty, negative results, seeds, versions and provenance.
+- **Simulation is not deployment:** distinguish retrospective replay, simulated policy performance and operationally validated outcomes.
+- **Respect source terms:** raw third-party data and restricted derivatives remain private; publish code and only permitted aggregates.
+
+## Current research baseline
+
+The repository already contains Helsinki airport-day forecasting, European multi-airport neural benchmarks, Finnish weather-event modelling, passenger-demand forecasting, a monitoring-allocation prototype and a local research dashboard. Their measured results and limitations are documented below and in the research log.
+
+**Next strategic priority:** obtain and inspect a representative sample from the [EUROCONTROL Aviation Data Repository for Research (ADRR)](https://www.eurocontrol.int/dashboard/aviation-data-research). ADRR access requires OneSky Online registration, a subscription request and acceptance of its research terms. No ADRR data acquisition or flight-level model is claimed as completed in this repository yet.
+
+## Start here
+
+- [Research strategy and staged roadmap](docs/strategy.md)
+- [System architecture](docs/architecture.md)
+- [ADRR data acquisition runbook](docs/data_acquisition_runbook.md)
+- [CSC Roihu and Allas compute/storage plan](docs/compute_and_storage.md)
+- [Data sources and provenance](docs/data_sources.md)
+- [Experimental methodology](docs/methodology.md)
+- [Dated research log](docs/research_log.md)
+
+## Research environment
+
+The active compute project remains **CSC project 2023075**. Existing OpenAeroOps directories and environments are not deleted or moved by this documentation transition. New flight-level data work will use a separate AVIOGNOST workspace under the same project, subject to current project quota and allocation checks. Raw and inactive data belong in approved private storage such as Allas; Roihu scratch is working space, not a backup.
+
+## Scope and status
+
+AVIOGNOST is an independent research and decision-support project. It is not a certified air traffic management system, flight-safety product or operational airline tool. No causal, safety or economic benefit is claimed without appropriate evidence.
+
+---
+
+## Verified research baseline (latest detailed results: 7 December 2026)
 
 Initial acquisition and file-level readability and date validation completed on CSC Roihu. The integrated Helsinki airport-day dataset has now been constructed successfully. Initial exploratory analysis and chronological CPU forecasting benchmark completed.
 
